@@ -1,0 +1,5 @@
+outs:
+- md5: ccc25d77ea3e00529dbb044545bf34c4
+  size: 7521
+  hash: md5
+  path: fideliai_v1.pkl
