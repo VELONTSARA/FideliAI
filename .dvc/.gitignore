@@ -1,3 +1,16 @@
 /config.local
 /tmp
 /cache
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+.env
+
+# Notebooks
+.ipynb_checkpoints/
+
+
