@@ -3,11 +3,9 @@ from fastapi import APIRouter, HTTPException
 
 from app.schemas import CustomerData, PredictionResponse
 from app.model import predict_customer
+from monitoring.logger import log_prediction
 
-
-router = APIRouter(
-    tags=["Predictions"]
-)
+router = APIRouter(tags=["Predictions"])
 
 
 @router.post(
@@ -17,9 +15,13 @@ router = APIRouter(
 def predict(data: CustomerData):
 
     try:
-        result = predict_customer(
-            data.model_dump()
-        )
+        customer_data = data.model_dump()
+
+        # Effectuer la prédiction
+        result = predict_customer(customer_data)
+
+        # Enregistrer pour le monitoring
+        log_prediction(customer_data, result)
 
         return result
 
