@@ -20,5 +20,19 @@ jobs:
         run: pip install -r requirements.txt
       - name: Lancer les tests unitaires
         run: python -m pytest -v
-      - name: Construire l'image Docker
-        run: docker build -t fideliai-api:v1 .
+
+      - name: Configurer Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Connexion à Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Construire et publier l'image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/fideliai-api:latest
