@@ -1,30 +1,48 @@
 
-from pathlib import Path
-from datetime import datetime, timezone
-import pandas as pd
+import os
+import psycopg
 
 from monitoring.reference import FEATURES
 
-LOG_PATH = Path("monitoring/predictions.csv")
-
 
 def log_prediction(customer_data: dict, result: dict):
-    """Enregistre une prédiction pour le monitoring."""
+    database_url = os.getenv("DATABASE_URL")
 
-    row = {
-        **{feature: customer_data[feature] for feature in FEATURES},
-        "prediction": result["churn"],
-        "prediction_probability": result["churn_probability"],
-        "timestamp": datetime.now(timezone.utc).isoformat()
-    }
+    if not database_url:
+        print("DATABASE_URL non configurée.")
+        return
 
-    df = pd.DataFrame([row])
+    columns = [
+        "gender", "seniorcitizen", "partner", "dependents",
+        "tenure", "phoneservice", "multiplelines", "internetservice",
+        "onlinesecurity", "onlinebackup", "deviceprotection",
+        "techsupport", "streamingtv", "streamingmovies",
+        "contract", "paperlessbilling", "paymentmethod",
+        "monthlycharges", "totalcharges",
+        "prediction", "prediction_probability"
+    ]
 
-    LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
+    values = [
+        customer_data[feature] for feature in FEATURES
+    ] + [
+        result["churn"],
+        result["churn_probability"]
+    ]
 
-    df.to_csv(
-        LOG_PATH,
-        mode="a",
-        header=not LOG_PATH.exists(),
-        index=False
-    )
+    placeholders = ", ".join(["%s"] * len(values))
+    column_names = ", ".join(columns)
+
+    query = f"""
+        INSERT INTO prediction_logs ({column_names})
+        VALUES ({placeholders})
+    """
+
+    try:
+        with psycopg.connect(database_url) as conn:
+            with conn.cursor() as cursor:
+                cursor.execute(query, values)
+
+        print("Prédiction enregistrée dans Supabase.")
+
+    except Exception as error:
+        print(f"Erreur Supabase : {error}")
