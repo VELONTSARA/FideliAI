@@ -57,8 +57,37 @@ document.querySelectorAll("[data-go]").forEach(button => {
 
 // Menu mobile
 
-document.getElementById("menuToggle").addEventListener("click", () => {
-    document.getElementById("sidebar").classList.toggle("open");
+// MENU MOBILE
+
+const sidebar = document.getElementById("sidebar");
+const menuToggle = document.getElementById("menuToggle");
+
+menuToggle.addEventListener("click", () => {
+
+    const isOpen = sidebar.classList.toggle("open");
+
+    menuToggle.textContent = isOpen ? "☰" : "☰";
+
+    menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Fermer le menu" : "Ouvrir le menu"
+    );
+
+});
+
+// Fermer le menu en cliquant à l'extérieur
+document.addEventListener("click", (event) => {
+
+    if (
+        sidebar.classList.contains("open") &&
+        !sidebar.contains(event.target) &&
+        !menuToggle.contains(event.target)
+    ) {
+        sidebar.classList.remove("open");
+        menuToggle.textContent = "☰";
+        menuToggle.setAttribute("aria-label", "Ouvrir le menu");
+    }
+
 });
 
 
