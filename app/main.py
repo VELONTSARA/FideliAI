@@ -1,7 +1,10 @@
 
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.config import (
     APP_NAME,
@@ -10,20 +13,19 @@ from app.config import (
 )
 
 from app.model import load_model
-
 from app.routers import health, predictions
+
+
+# Chemins du projet
+BASE_DIR = Path(__file__).resolve().parent.parent
+FRONTEND_DIR = BASE_DIR / "frontend"
+REPORTS_DIR = BASE_DIR / "reports"
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-
-    # Chargement du modèle au démarrage
     load_model()
-
     yield
-
-    # Nettoyage à l'arrêt
-    pass
 
 
 app = FastAPI(
@@ -34,14 +36,35 @@ app = FastAPI(
 )
 
 
-# Enregistrement des routes
+# Fichiers statiques du frontend
+app.mount(
+    "/static",
+    StaticFiles(directory=FRONTEND_DIR / "static"),
+    name="static"
+)
+
+# Rapports HTML du monitoring
+app.mount(
+    "/reports",
+    StaticFiles(directory=REPORTS_DIR),
+    name="reports"
+)
+
+
+# Routes API
 app.include_router(health.router)
 app.include_router(predictions.router)
 
 
-@app.get("/")
-def root():
+# Interface principale
+@app.get("/", include_in_schema=False)
+def home():
+    return FileResponse(FRONTEND_DIR / "index.html")
 
+
+# Informations API
+@app.get("/api")
+def root():
     return {
         "message": "Bienvenue sur FidéliAI API",
         "version": APP_VERSION,

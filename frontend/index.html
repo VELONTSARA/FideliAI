@@ -1,0 +1,519 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FidéliAI | Customer Intelligence</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">F</div>
+            <div>
+                <h2>FidéliAI</h2>
+                <span>Customer Intelligence</span>
+            </div>
+        </div>
+
+        <div class="nav-label">MENU PRINCIPAL</div>
+
+        <nav class="navigation">
+            <button class="nav-link active" data-page="dashboard">
+                <span>▦</span> Dashboard
+            </button>
+
+            <button class="nav-link" data-page="prediction">
+                <span>✦</span> Prédiction
+            </button>
+        </nav>
+
+        <div class="nav-label">MONITORING</div>
+
+        <nav class="navigation">
+            <button class="nav-link" data-page="data-drift">
+                <span>◈</span> Data Drift
+            </button>
+
+            <button class="nav-link" data-page="prediction-drift">
+                <span>⌁</span> Prediction Drift
+            </button>
+
+            <button class="nav-link" data-page="performance">
+                <span>▥</span> Performance
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-status">
+                <span class="status-dot"></span>
+                <span>FidéliAI Platform</span>
+            </div>
+            <span class="sidebar-version">Version 1.0.0</span>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle">☰</button>
+
+            <div>
+                <span class="breadcrumb">FidéliAI /</span>
+                <strong id="pageTitle">Dashboard</strong>
+            </div>
+
+            <div class="topbar-right">
+                <span class="online-indicator" id="apiStatus">
+                    <span class="status-dot"></span>
+                    Vérification API...
+                </span>
+                <div class="avatar">FA</div>
+            </div>
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="dashboard">
+
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">CUSTOMER ANALYTICS</p>
+                    <h1>Bienvenue sur FidéliAI</h1>
+                    <p class="subtitle">
+                        Analysez et anticipez le départ de vos clients grâce à l'intelligence artificielle.
+                    </p>
+                </div>
+
+                <button class="primary-button" data-go="prediction">
+                    + Nouvelle prédiction
+                </button>
+            </div>
+
+
+            <div class="welcome-card">
+                <div>
+                    <span class="welcome-label">INTELLIGENCE ARTIFICIELLE</span>
+                    <h2>Anticipez le churn.<br>Fidélisez vos clients.</h2>
+                    <p>
+                        Identifiez les clients susceptibles de quitter
+                        votre entreprise et prenez des décisions éclairées.
+                    </p>
+                    <button class="light-button" data-go="prediction">
+                        Commencer une analyse →
+                    </button>
+                </div>
+
+                <div class="welcome-symbol">AI</div>
+            </div>
+
+
+            <div class="section-heading">
+                <div>
+                    <h2>Performance du modèle</h2>
+                    <p>Résultats obtenus sur le jeu de test</p>
+                </div>
+                <span class="small-tag">Test set · 20 %</span>
+            </div>
+
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-icon green">◎</div>
+                    <p>Accuracy</p>
+                    <h2>72.64%</h2>
+                    <span>Prédictions correctes</span>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon blue">◉</div>
+                    <p>Precision</p>
+                    <h2>49.08%</h2>
+                    <span>Fiabilité des alertes churn</span>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon purple">↗</div>
+                    <p>Recall</p>
+                    <h2>78.61%</h2>
+                    <span>Départs réellement détectés</span>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon orange">◇</div>
+                    <p>F1-score</p>
+                    <h2>60.43%</h2>
+                    <span>Équilibre précision et rappel</span>
+                </article>
+
+            </div>
+
+
+            <div class="section-heading">
+                <div>
+                    <h2>Centre de monitoring</h2>
+                    <p>Surveillance du comportement du modèle</p>
+                </div>
+            </div>
+
+
+            <div class="monitor-grid">
+
+                <article class="monitor-card">
+                    <div class="monitor-icon">◈</div>
+                    <h3>Data Drift</h3>
+                    <p>Surveillance des caractéristiques des clients.</p>
+                    <button data-go="data-drift">Consulter le rapport →</button>
+                </article>
+
+                <article class="monitor-card">
+                    <div class="monitor-icon">⌁</div>
+                    <h3>Prediction Drift</h3>
+                    <p>Surveillance de la distribution des prédictions.</p>
+                    <button data-go="prediction-drift">Consulter le rapport →</button>
+                </article>
+
+                <article class="monitor-card">
+                    <div class="monitor-icon">▥</div>
+                    <h3>Performance</h3>
+                    <p>Évaluation des performances du modèle.</p>
+                    <button data-go="performance">Consulter le rapport →</button>
+                </article>
+
+            </div>
+
+            <div class="notice">
+                <strong>À propos des résultats :</strong>
+                les métriques présentées correspondent à l'évaluation
+                expérimentale sur le jeu de test, et non aux performances
+                mesurées en temps réel.
+            </div>
+
+        </section>
+
+
+        <!-- PREDICTION -->
+        <section class="page" id="prediction">
+
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">MACHINE LEARNING</p>
+                    <h1>Prédiction du churn</h1>
+                    <p class="subtitle">
+                        Renseignez les informations du client pour estimer son risque de départ.
+                    </p>
+                </div>
+            </div>
+
+
+            <form id="predictionForm">
+
+                <div class="form-section">
+                    <h2>01. Informations personnelles</h2>
+                    <p>Profil général du client</p>
+
+                    <div class="form-grid">
+
+                        <label>Genre
+                            <select name="gender">
+                                <option>Male</option>
+                                <option>Female</option>
+                            </select>
+                        </label>
+
+                        <label>Senior Citizen
+                            <select name="SeniorCitizen">
+                                <option value="0">Non</option>
+                                <option value="1">Oui</option>
+                            </select>
+                        </label>
+
+                        <label>Partenaire
+                            <select name="Partner">
+                                <option>Yes</option>
+                                <option>No</option>
+                            </select>
+                        </label>
+
+                        <label>Personnes à charge
+                            <select name="Dependents">
+                                <option>No</option>
+                                <option>Yes</option>
+                            </select>
+                        </label>
+
+                    </div>
+                </div>
+
+
+                <div class="form-section">
+                    <h2>02. Services téléphoniques et Internet</h2>
+                    <p>Abonnements et services utilisés</p>
+
+                    <div class="form-grid">
+
+                        <label>Ancienneté (mois)
+                            <input type="number" name="tenure" min="0" max="100" value="12" required>
+                        </label>
+
+                        <label>Service téléphonique
+                            <select name="PhoneService">
+                                <option>Yes</option>
+                                <option>No</option>
+                            </select>
+                        </label>
+
+                        <label>Lignes multiples
+                            <select name="MultipleLines">
+                                <option>No</option>
+                                <option>Yes</option>
+                                <option>No phone service</option>
+                            </select>
+                        </label>
+
+                        <label>Service Internet
+                            <select name="InternetService">
+                                <option>Fiber optic</option>
+                                <option>DSL</option>
+                                <option>No</option>
+                            </select>
+                        </label>
+
+                        <label>Sécurité en ligne
+                            <select name="OnlineSecurity">
+                                <option>No</option>
+                                <option>Yes</option>
+                                <option>No internet service</option>
+                            </select>
+                        </label>
+
+                        <label>Sauvegarde en ligne
+                            <select name="OnlineBackup">
+                                <option>Yes</option>
+                                <option>No</option>
+                                <option>No internet service</option>
+                            </select>
+                        </label>
+
+                        <label>Protection appareil
+                            <select name="DeviceProtection">
+                                <option>No</option>
+                                <option>Yes</option>
+                                <option>No internet service</option>
+                            </select>
+                        </label>
+
+                        <label>Support technique
+                            <select name="TechSupport">
+                                <option>No</option>
+                                <option>Yes</option>
+                                <option>No internet service</option>
+                            </select>
+                        </label>
+
+                        <label>Streaming TV
+                            <select name="StreamingTV">
+                                <option>Yes</option>
+                                <option>No</option>
+                                <option>No internet service</option>
+                            </select>
+                        </label>
+
+                        <label>Streaming Movies
+                            <select name="StreamingMovies">
+                                <option>Yes</option>
+                                <option>No</option>
+                                <option>No internet service</option>
+                            </select>
+                        </label>
+
+                    </div>
+                </div>
+
+
+                <div class="form-section">
+                    <h2>03. Informations contractuelles</h2>
+                    <p>Contrat et facturation</p>
+
+                    <div class="form-grid">
+
+                        <label>Type de contrat
+                            <select name="Contract">
+                                <option>Month-to-month</option>
+                                <option>One year</option>
+                                <option>Two year</option>
+                            </select>
+                        </label>
+
+                        <label>Facturation électronique
+                            <select name="PaperlessBilling">
+                                <option>Yes</option>
+                                <option>No</option>
+                            </select>
+                        </label>
+
+                        <label>Moyen de paiement
+                            <select name="PaymentMethod">
+                                <option>Electronic check</option>
+                                <option>Mailed check</option>
+                                <option>Bank transfer (automatic)</option>
+                                <option>Credit card (automatic)</option>
+                            </select>
+                        </label>
+
+                        <label>Charges mensuelles
+                            <input type="number" name="MonthlyCharges" min="0" step="0.01" value="85.5" required>
+                        </label>
+
+                        <label>Charges totales
+                            <input type="number" name="TotalCharges" min="0" step="0.01" value="1026" required>
+                        </label>
+
+                    </div>
+                </div>
+
+
+                <div class="form-actions">
+                    <button type="reset" class="secondary-button">
+                        Réinitialiser
+                    </button>
+
+                    <button type="submit" class="primary-button" id="predictButton">
+                        Analyser le client →
+                    </button>
+                </div>
+
+            </form>
+
+
+            <div class="result-card hidden" id="predictionResult">
+                <div class="result-header">
+                    <span class="eyebrow">RÉSULTAT DE L'ANALYSE</span>
+                    <span id="resultBadge" class="result-badge"></span>
+                </div>
+
+                <h2 id="resultTitle"></h2>
+                <p id="resultDescription"></p>
+
+                <div class="probability-area">
+                    <div class="probability-heading">
+                        <span>Probabilité de churn</span>
+                        <strong id="probabilityValue">0%</strong>
+                    </div>
+                    <div class="progress-track">
+                        <div id="probabilityBar" class="progress-bar"></div>
+                    </div>
+                </div>
+
+                <div class="result-footer">
+                    Niveau de risque :
+                    <strong id="riskValue"></strong>
+                </div>
+            </div>
+
+            <div class="error-message hidden" id="predictionError"></div>
+
+        </section>
+
+
+        <!-- DATA DRIFT -->
+        <section class="page" id="data-drift">
+
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">MONITORING</p>
+                    <h1>Data Drift</h1>
+                    <p class="subtitle">
+                        Analyse des changements dans les caractéristiques des clients.
+                    </p>
+                </div>
+            </div>
+
+            <div class="report-toolbar">
+                <span>Rapport Evidently</span>
+                <a href="/reports/data_drift.html" target="_blank" class="secondary-button">
+                    Ouvrir séparément ↗
+                </a>
+            </div>
+
+            <iframe class="report-frame" src="/reports/data_drift.html" title="Data Drift Report"></iframe>
+
+        </section>
+
+
+        <!-- PREDICTION DRIFT -->
+        <section class="page" id="prediction-drift">
+
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">MONITORING</p>
+                    <h1>Prediction Drift</h1>
+                    <p class="subtitle">
+                        Analyse des changements dans les distributions des prédictions.
+                    </p>
+                </div>
+            </div>
+
+            <div class="report-toolbar">
+                <span>Rapport Evidently</span>
+                <a href="/reports/prediction_drift.html" target="_blank" class="secondary-button">
+                    Ouvrir séparément ↗
+                </a>
+            </div>
+
+            <iframe class="report-frame" src="/reports/prediction_drift.html" title="Prediction Drift Report"></iframe>
+
+        </section>
+
+
+        <!-- PERFORMANCE -->
+        <section class="page" id="performance">
+
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">MODEL EVALUATION</p>
+                    <h1>Performance Monitoring</h1>
+                    <p class="subtitle">
+                        Évaluation des performances du modèle FidéliAI.
+                    </p>
+                </div>
+            </div>
+
+            <div class="report-toolbar">
+                <span>Rapport d'évaluation du modèle</span>
+                <a href="/reports/performance_report.html" target="_blank" class="secondary-button">
+                    Ouvrir séparément ↗
+                </a>
+            </div>
+
+            <iframe class="report-frame" src="/reports/performance_report.html" title="Performance Report"></iframe>
+
+        </section>
+
+
+        <footer class="footer">
+            <strong>FidéliAI</strong>
+            <span>Customer Churn Prediction Platform · Version 1.0.0</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="/static/js/app.js"></script>
+
+</body>
+</html>

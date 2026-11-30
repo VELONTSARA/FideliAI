@@ -1,8 +1,16 @@
 
 import os
+from pathlib import Path
+
 import psycopg
+from dotenv import load_dotenv
 
 from monitoring.reference import FEATURES
+
+
+# Charger le fichier .env situé à la racine du projet
+ENV_PATH = Path(__file__).resolve().parent.parent / ".env"
+load_dotenv(ENV_PATH)
 
 
 def log_prediction(customer_data: dict, result: dict):

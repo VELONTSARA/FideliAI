@@ -8,6 +8,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY app/ ./app/
 COPY models/ ./models/
 COPY monitoring/ ./monitoring/
+COPY frontend/ ./frontend/
+COPY reports/ ./reports/
+COPY data/ ./data/
 
 EXPOSE 8000
 
