@@ -6,4 +6,5 @@ venv/
 .git/
 .ipynb_checkpoints/
 tests/
+data/
 *.ipynb
