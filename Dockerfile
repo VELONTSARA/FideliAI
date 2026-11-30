@@ -10,7 +10,7 @@ COPY models/ ./models/
 COPY monitoring/ ./monitoring/
 COPY frontend/ ./frontend/
 COPY reports/ ./reports/
-
+COPY data/ ./data/
 
 EXPOSE 8000
 

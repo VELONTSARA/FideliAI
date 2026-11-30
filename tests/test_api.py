@@ -35,14 +35,12 @@ customer = {
     "TotalCharges": 600.0
 }
 
-
 def test_root(client):
-
     response = client.get("/")
 
     assert response.status_code == 200
-    assert "FidéliAI" in response.json()["message"]
-
+    assert "text/html" in response.headers["content-type"]
+    assert "FidéliAI" in response.text
 
 def test_health(client):
 
